@@ -35,3 +35,4 @@ report.[0-9]_.[0-9]_.[0-9]_.[0-9]_.json
 bun.lock
 files/
 output/
+tmp_review_output/
