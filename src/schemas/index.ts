@@ -1,4 +1,4 @@
-export type SupportedFileType = "xl";
+export type SupportedFileType = "asr_v1";
 
 export interface ParserDirectories {
   outputDir: string;
@@ -18,8 +18,6 @@ export interface ParseSummary {
   startedAt: string;
   finishedAt: string;
   durationMs: number;
-  header: XlFileHeader | null;
-  trailer: XlFileTrailer | null;
 }
 
 export interface ParseErrorLogEntry {
@@ -37,69 +35,9 @@ export interface ProcessingEvent {
   details?: Record<string, string | number | boolean | null>;
 }
 
+/** Used internally by utils for Sabre signed-amount helpers. */
 export interface MonetaryValue {
   amount: number | null;
   currency: string | null;
   raw: string;
-}
-
-export interface XlFileHeader {
-  raw: string;
-  generationDate: string | null;
-  generationTime: string | null;
-}
-
-export interface XlFileTrailer {
-  raw: string;
-  xlRecordCount: number | null;
-  fileRecordCount: number | null;
-}
-
-export interface XlCoupon {
-  couponNumber: number;
-  connectionReference: string | null;
-  origin: string;
-  destination: string;
-  carrier: string;
-  flightNumber: string;
-  bookingClass: string;
-  departureDate: string | null;
-  departureTimeRaw: string;
-  fareBasis: string;
-  statusFlag: string | null;
-  rawBlock: string;
-}
-
-export interface XlRecord {
-  sourceFile: string;
-  fileType: "xl";
-  recordType: "XL";
-  lineNumber: number;
-  generationDate: string | null;
-  generationTime: string | null;
-  batchId: string;
-  batchProcessingDate: string | null;
-  validatingCarrier: string;
-  documentNumber: string;
-  documentQualifier: string;
-  sourceReference: string;
-  ticketReference: string;
-  pnrLocator: string;
-  passengerName: string;
-  fareConstruction: string;
-  financialSummaryBlock: string;
-  restrictionBlock: string;
-  agencyAccountingBlock: string;
-  agencyName: string;
-  agencyCity: string | null;
-  reportingCarrier: string | null;
-  reportingCurrency: string | null;
-  reportingReference: string | null;
-  baseFare: MonetaryValue | null;
-  equivalentFare: MonetaryValue | null;
-  taxAmount: number | null;
-  totalAmount: number | null;
-  ticketIssueDate: string | null;
-  coupons: XlCoupon[];
-  rawLine: string;
 }

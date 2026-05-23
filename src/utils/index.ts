@@ -1,6 +1,7 @@
 import * as fs from "node:fs";
 import * as fsp from "node:fs/promises";
 import * as readline from "node:readline";
+import { Readable } from "node:stream";
 import { once } from "node:events";
 import {
   differenceInCalendarDays,
@@ -43,6 +44,16 @@ export function parseYYYYMMDD(value: string): string | null {
   }
 
   const parsed = parse(trimmed, "yyyyMMdd", new Date());
+  return isValid(parsed) ? toIsoDate(parsed) : null;
+}
+
+export function parseISODateString(value: string): string | null {
+  const trimmed = value.trim();
+  if (!isMatch(trimmed, "yyyy-MM-dd")) {
+    return null;
+  }
+
+  const parsed = parse(trimmed, "yyyy-MM-dd", new Date());
   return isValid(parsed) ? toIsoDate(parsed) : null;
 }
 
@@ -145,11 +156,101 @@ export function parseAmountCurrency(value: string): MonetaryValue | null {
   };
 }
 
+const SABRE_SIGN_MAP: Record<string, number> = {
+  "{": 1,
+  "}": -1,
+  A: 1,
+  B: 1,
+  C: 1,
+  D: 1,
+  E: 1,
+  F: 1,
+  G: 1,
+  H: 1,
+  I: 1,
+  J: -1,
+  K: -1,
+  L: -1,
+  M: -1,
+  N: -1,
+  O: -1,
+  P: -1,
+  Q: -1,
+  R: -1,
+};
+
+const SABRE_TRAILING_DIGIT_MAP: Record<string, string> = {
+  "{": "0",
+  "}": "0",
+  A: "1",
+  J: "1",
+  B: "2",
+  K: "2",
+  C: "3",
+  L: "3",
+  D: "4",
+  M: "4",
+  E: "5",
+  N: "5",
+  F: "6",
+  O: "6",
+  G: "7",
+  P: "7",
+  H: "8",
+  Q: "8",
+  I: "9",
+  R: "9",
+};
+
+export function parseSabreSignedAmount(value: string, impliedDecimals = 2): number | null {
+  const trimmed = value.trim().toUpperCase();
+  if (!trimmed) {
+    return null;
+  }
+
+  const lastChar = trimmed.slice(-1);
+  const sign = SABRE_SIGN_MAP[lastChar];
+  const trailingDigit = SABRE_TRAILING_DIGIT_MAP[lastChar];
+
+  if (sign === undefined || trailingDigit === undefined) {
+    return parseNumber(trimmed);
+  }
+
+  const prefix = trimmed.slice(0, -1);
+  if (!/^\d+$/.test(prefix)) {
+    return null;
+  }
+
+  const unsignedDigits = `${prefix}${trailingDigit}`;
+  const asInteger = Number(unsignedDigits);
+  if (!Number.isFinite(asInteger)) {
+    return null;
+  }
+
+  return sign * asInteger / 10 ** impliedDecimals;
+}
+
+export function parseSabreAmountCurrencyToken(
+  amountToken: string,
+  currencyToken: string,
+  impliedDecimals = 2,
+): MonetaryValue | null {
+  const rawAmount = amountToken.trim();
+  const rawCurrency = currencyToken.trim().toUpperCase();
+
+  if (!rawAmount && !rawCurrency) {
+    return null;
+  }
+
+  return {
+    amount: rawAmount ? parseSabreSignedAmount(rawAmount, impliedDecimals) : null,
+    currency: rawCurrency.length >= 3 ? rawCurrency.slice(0, 3) : rawCurrency || null,
+    raw: `${rawAmount}${rawCurrency}`.trim(),
+  };
+}
+
 export async function* createLineReader(filePath: string): AsyncGenerator<LineWithNumber> {
-  const input = fs.createReadStream(filePath, {
-    encoding: "utf8",
-    highWaterMark: 1024 * 1024,
-  });
+  const input = Readable.fromWeb(Bun.file(filePath).stream());
   const reader = readline.createInterface({
     input,
     crlfDelay: Infinity,
@@ -158,7 +259,7 @@ export async function* createLineReader(filePath: string): AsyncGenerator<LineWi
   let lineNumber = 0;
   for await (const line of reader) {
     lineNumber += 1;
-    yield { line, lineNumber };
+    yield { line: line.endsWith("\r") ? line.slice(0, -1) : line, lineNumber };
   }
 }
 

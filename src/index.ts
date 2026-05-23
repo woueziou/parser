@@ -3,9 +3,9 @@ import * as path from "node:path";
 import type { ParseSummary, ParserDirectories } from "./schemas/index.ts";
 import type { ParserModule } from "./parsers/types.ts";
 import { readFirstLine } from "./utils/index.ts";
-import { xlParser } from "./parsers/xl_parser.ts";
+import { asrParserV1 } from "./parsers/asr_parser_v1.ts";
 
-const PARSERS: readonly ParserModule[] = [xlParser];
+const PARSERS: readonly ParserModule[] = [asrParserV1];
 
 export interface ParseOptions {
   outputDir?: string;
