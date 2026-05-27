@@ -1,0 +1,10 @@
+{
+  "name": "dmp",
+  "version": "0.1.9",
+  "installedAt": "2026-05-27T15:35:02Z",
+  "sourceMode": "local",
+  "sourceRepo": "/private/var/folders/v2/t6w77ncj64l4swl80r56_y3w0000gn/T/bunx-501-@petadata/parser@latest/node_modules/@petadata/parser",
+  "sourceRef": "local",
+  "selectedAgents": ["intake","discover","model","guard","serve"],
+  "selectedProviders": ["copilot","kilo","claude","antigravity","gemini"]
+}

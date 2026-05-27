@@ -1,0 +1,24 @@
+# Tasks
+
+- [x] Confirm the exact target path or location
+- [x] Save a representative sample path in `context.md`
+- [x] Capture schema and naming preferences during intake
+- [x] Confirm the preferred language for illustrative examples, or keep the Python default
+- [x] Ask whether the user wants specific parser packages or libraries used later
+- [x] Run `/dmp-discover` and record findings in `searches.md`
+- [x] Produce a source catalog and file analysis report
+- [ ] Define the provisional schema and data model
+- [ ] Produce an entity list and join map
+- [ ] Write canonical rules and a data dictionary
+- [ ] Write `artifacts/data-schema.md`
+- [ ] Write `artifacts/parsing-strategy-guide.md`
+- [ ] Write `artifacts/best-practices-and-guardrails.md`
+- [ ] Write `artifacts/examples.md`
+- [ ] Write `artifacts/dos-and-donts.md`
+- [ ] Write `artifacts/edge-cases-and-risk-matrix.md`
+- [ ] Write `artifacts/implementation-roadmap.md`
+- [ ] Write `artifacts/implementation-prompt.md`
+- [ ] Define drift detection, schema versioning, and validation rules
+- [ ] Define consumer requirements and implementation gaps
+- [ ] Record why every code example is illustrative only
+- [ ] Write the next handoff in `next-step.md`
