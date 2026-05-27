@@ -1,10 +1,9 @@
 {
   "id": "sabre_kp_asr",
   "title": "Sabre KP ASR parser",
-  "status": "active",
+  "status": "complete",
   "createdAt": "2026-05-27T15:37:51Z",
   "targetPath": "./files/sabre_asr",
   "currentAgent": "dmp-serve",
-  "nextStep": "complete",
-  "status": "complete"
+  "nextStep": "complete"
 }
