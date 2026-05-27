@@ -1,34 +1,46 @@
 # Next Step
 
-Run `/dmp-model`.
+# Complete
 
-## What to do now
+The `sabre_kp_asr` workflow is complete. All phases are finished.
 
-1. Read `context.md`, `decisions.md`, `searches.md`, and the artifacts in `artifacts/`.
-2. Define the provisional schema and data model for each record type.
-3. Produce an entity list and join map (ticket-level hierarchy, office groupings).
-4. Define canonical rules for field parsing, normalization, and type mapping.
-5. Write a data dictionary covering all fields across all record types.
-6. Write `artifacts/data-schema.md`.
-7. Write `artifacts/parsing-strategy-guide.md`.
-8. Write `artifacts/best-practices-and-guardrails.md`.
-9. Write `artifacts/examples.md` (TypeScript, illustrative only).
-10. Write `artifacts/dos-and-donts.md`.
-11. Write `artifacts/edge-cases-and-risk-matrix.md`.
-12. Write `artifacts/implementation-roadmap.md`.
-13. Write `artifacts/implementation-prompt.md`.
-14. Define drift detection, schema versioning, and validation rules.
-15. Hand off to `/dmp-guard`.
+## What was delivered
 
-## Handoff note
+18 analysis artifacts in `_dmp_output/sabre_kp_asr/artifacts/` covering:
 
-Discovery is complete. The full corpus has been inventoried and profiled:
+- **Source inventory**: 327 files, 4.13M records, ~570 MB
+- **Format analysis**: 13 record types, function code variants, field positions
+- **Entity model**: 15 entities, join map, cardinality
+- **Parsing strategy**: 5-stage pipeline, state machine, layout-driven design
+- **Validation**: 14 drift rules, 7 quality rules, quarantine/retry strategy
+- **Security**: input validation, output security, error recovery
+- **Edge cases**: 11 risks documented with mitigations
+- **Roadmap**: 5-phase build plan (8-13 days)
+- **Implementation prompt**: self-contained handoff for parser build
 
-- **327 files**, 4.13M rows, ~570 MB total
-- **13 record types** with function code variants, all 137-char fixed-width
-- Hierarchical ticket structure: header → ticket → fare → payment → misc
-- ASCII, CRLF, no BOM
-- Source catalog and file analysis report are in `artifacts/`
+## Final artifact list
 
-The next agent should model each record type's fields with positional offsets,
-define entities and relationships, and write the full schema and parsing guide.
+```
+artifacts/source-catalog.md
+artifacts/file-analysis-report.md
+artifacts/data-schema.md
+artifacts/entity-list.md
+artifacts/canonical-rules.md
+artifacts/data-dictionary.md
+artifacts/parsing-strategy-guide.md
+artifacts/best-practices-and-guardrails.md
+artifacts/examples.md
+artifacts/dos-and-donts.md
+artifacts/edge-cases-and-risk-matrix.md
+artifacts/implementation-roadmap.md
+artifacts/implementation-prompt.md
+artifacts/confidence-and-ambiguity-log.md
+artifacts/drift-detection-and-schema-versioning.md
+artifacts/quality-rules-and-validation-spec.md
+artifacts/consumer-requirements-and-gaps.md
+artifacts/security-and-maintainability.md
+artifacts/parser-blockers-and-follow-ups.md
+artifacts/implementation-handoff.md
+```
+
+Example language: **TypeScript**. Schema naming: **keep original format**.

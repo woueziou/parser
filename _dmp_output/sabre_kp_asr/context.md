@@ -11,7 +11,7 @@
 - Preferred example language: TypeScript
 - Preferred parser packages/libraries: unknown (ask at dmp-model)
 - Downstream consumers: unknown (ask at dmp-discover/dmp-model)
-- Current step: discover
+- Current step: complete
 
 ## Schema preferences
 

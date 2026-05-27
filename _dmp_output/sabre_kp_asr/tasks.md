@@ -7,18 +7,27 @@
 - [x] Ask whether the user wants specific parser packages or libraries used later
 - [x] Run `/dmp-discover` and record findings in `searches.md`
 - [x] Produce a source catalog and file analysis report
-- [ ] Define the provisional schema and data model
-- [ ] Produce an entity list and join map
-- [ ] Write canonical rules and a data dictionary
-- [ ] Write `artifacts/data-schema.md`
-- [ ] Write `artifacts/parsing-strategy-guide.md`
-- [ ] Write `artifacts/best-practices-and-guardrails.md`
-- [ ] Write `artifacts/examples.md`
-- [ ] Write `artifacts/dos-and-donts.md`
-- [ ] Write `artifacts/edge-cases-and-risk-matrix.md`
-- [ ] Write `artifacts/implementation-roadmap.md`
-- [ ] Write `artifacts/implementation-prompt.md`
-- [ ] Define drift detection, schema versioning, and validation rules
-- [ ] Define consumer requirements and implementation gaps
-- [ ] Record why every code example is illustrative only
-- [ ] Write the next handoff in `next-step.md`
+- [x] Define the provisional schema and data model
+- [x] Produce an entity list and join map
+- [x] Write canonical rules and a data dictionary
+- [x] Write `artifacts/data-schema.md`
+- [x] Write `artifacts/parsing-strategy-guide.md`
+- [x] Write `artifacts/best-practices-and-guardrails.md`
+- [x] Write `artifacts/examples.md`
+- [x] Write `artifacts/dos-and-donts.md`
+- [x] Write `artifacts/edge-cases-and-risk-matrix.md`
+- [x] Write `artifacts/implementation-roadmap.md`
+- [x] Write `artifacts/implementation-prompt.md`
+- [x] Define drift detection, schema versioning, and validation rules
+- [x] Define consumer requirements and implementation gaps
+- [x] Record why every code example is illustrative only
+- [x] Write the next handoff in `next-step.md`
+- [x] Run `/dmp-guard` — confidence notes, ambiguity log, drift rules
+- [x] Write `artifacts/confidence-and-ambiguity-log.md`
+- [x] Write `artifacts/drift-detection-and-schema-versioning.md`
+- [x] Write `artifacts/quality-rules-and-validation-spec.md`
+- [x] Write `artifacts/consumer-requirements-and-gaps.md`
+- [x] Write `artifacts/security-and-maintainability.md`
+- [x] Write `artifacts/parser-blockers-and-follow-ups.md`
+- [x] Run `/dmp-serve` — final handoff assembly
+- [x] Write `artifacts/implementation-handoff.md`

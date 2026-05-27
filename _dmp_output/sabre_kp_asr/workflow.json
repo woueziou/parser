@@ -4,6 +4,7 @@
   "status": "active",
   "createdAt": "2026-05-27T15:37:51Z",
   "targetPath": "./files/sabre_asr",
-  "currentAgent": "dmp-discover",
-  "nextStep": "/dmp-model"
+  "currentAgent": "dmp-serve",
+  "nextStep": "complete",
+  "status": "complete"
 }
