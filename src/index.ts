@@ -3,7 +3,7 @@ import * as path from "node:path";
 import type { ParseSummary, ParserDirectories } from "./schemas/index.ts";
 import type { ParserModule } from "./parsers/types.ts";
 import { readFirstLine } from "./utils/index.ts";
-import { asrParserV1 } from "./parsers/asr_parser_v1.ts";
+import { asrParserV1 } from "./parsers/legacy/asr_parser_v1.ts";
 
 const PARSERS: readonly ParserModule[] = [asrParserV1];
 
@@ -70,6 +70,8 @@ export async function parsePath(inputPath: string, options?: ParseOptions): Prom
 
   return summaries;
 }
+
+export { processFile, processAll } from "./parsers/asr_parser/index.ts";
 
 async function main(): Promise<void> {
   const [, , inputArg, outputDirArg, logsDirArg] = process.argv;

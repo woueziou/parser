@@ -1,4 +1,4 @@
-export type SupportedFileType = "asr_v1";
+export type SupportedFileType = "asr_v1" | "asr_kp";
 
 export interface ParserDirectories {
   outputDir: string;
@@ -35,7 +35,6 @@ export interface ProcessingEvent {
   details?: Record<string, string | number | boolean | null>;
 }
 
-/** Used internally by utils for Sabre signed-amount helpers. */
 export interface MonetaryValue {
   amount: number | null;
   currency: string | null;
