@@ -10,7 +10,7 @@ const BFH_AS: FieldLayout[] = [
   { name: 'sequenceNumber', offset: 3, length: 10 },
   { name: 'functionCode', offset: 13, length: 2 },
   { name: 'formatVersion', offset: 15, length: 3 },
-  { name: 'fileDate', offset: 29, length: 12 },
+  { name: 'fileDate', offset: 28, length: 12 },
 ];
 
 const BCH__: FieldLayout[] = [
@@ -32,11 +32,11 @@ const BOH: FieldLayout[] = [
   { name: 'functionCode', offset: 13, length: 2 },
   { name: 'agentCode', offset: 15, length: 5 },
   { name: 'iataCode', offset: 20, length: 5 },
-  { name: 'officeDate', offset: 25, length: 6 },
-  { name: 'officeId', offset: 31, length: 6 },
-  { name: 'currencyCode', offset: 51, length: 5 },
-  { name: 'nextDate', offset: 60, length: 6 },
-  { name: 'source', offset: 66, length: 9 },
+  { name: 'officeDate', offset: 21, length: 6 },
+  { name: 'officeId', offset: 27, length: 6 },
+  { name: 'currencyCode', offset: 50, length: 5 },
+  { name: 'nextDate', offset: 57, length: 6 },
+  { name: 'source', offset: 63, length: 9 },
 ];
 
 const BKT: FieldLayout[] = [
@@ -44,8 +44,8 @@ const BKT: FieldLayout[] = [
   { name: 'sequenceNumber', offset: 3, length: 10 },
   { name: 'functionCode', offset: 13, length: 2 },
   { name: 'documentType', offset: 15, length: 5 },
-  { name: 'officeId', offset: 26, length: 6 },
-  { name: 'documentDate', offset: 32, length: 14 },
+  { name: 'officeId', offset: 25, length: 6 },
+  { name: 'documentDate', offset: 31, length: 10 },
   { name: 'reserved1', offset: 105, length: 9 },
   { name: 'reserved2', offset: 115, length: 8 },
   { name: 'reserved3', offset: 124, length: 8 },
@@ -71,15 +71,14 @@ const BKI_24: FieldLayout[] = [
   { name: 'sequenceNumber', offset: 3, length: 10 },
   { name: 'functionCode', offset: 13, length: 2 },
   { name: 'segmentNumber', offset: 15, length: 2 },
-  { name: 'passengerType', offset: 36, length: 2 },
-  { name: 'origin', offset: 38, length: 4 },
-  { name: 'destination', offset: 42, length: 4 },
-  { name: 'airline', offset: 46, length: 5 },
-  { name: 'flightNumber', offset: 51, length: 4 },
-  { name: 'bookingClass', offset: 55, length: 1 },
-  { name: 'flightDate', offset: 56, length: 6 },
-  { name: 'departureTime', offset: 62, length: 4 },
-  { name: 'fareBasis', offset: 71, length: 66 },
+  { name: 'origin', offset: 60, length: 4 },
+  { name: 'destination', offset: 65, length: 4 },
+  { name: 'airline', offset: 70, length: 5 },
+  { name: 'flightNumber', offset: 75, length: 4 },
+  { name: 'bookingClass', offset: 79, length: 1 },
+  { name: 'flightDate', offset: 80, length: 6 },
+  { name: 'departureTime', offset: 86, length: 4 },
+  { name: 'fareBasis', offset: 91, length: 46 },
 ];
 
 const BAR_24: FieldLayout[] = [

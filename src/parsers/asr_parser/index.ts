@@ -224,9 +224,9 @@ export async function processFile(
             recordType: 'BKT',
             sequenceNumber: fields.sequenceNumber ?? '',
             functionCode: classified.functionCode as AsrTicket['functionCode'],
-            documentType: fields.documentType ?? '',
-            officeId: fields.officeId ?? '',
-            documentDate: fields.documentDate ?? '',
+            documentType: `${classified.functionCode}${(fields.documentType ?? '').slice(0, 2)}`.trim(),
+            officeId: (fields.officeId ?? '').trim(),
+            documentDate: (fields.documentDate ?? '').trim(),
             reserved1: fields.reserved1 ?? '',
             reserved2: fields.reserved2 ?? '',
             reserved3: fields.reserved3 ?? '',
@@ -279,8 +279,10 @@ export async function processFile(
         }
 
         case 'BAR': {
-          const dataSegment = line.slice(37);
-          const isNameLine = dataSegment.includes('/');
+          const dataSegment = line.slice(17);
+          const slashIdx = dataSegment.indexOf('/');
+          const precededByAlpha = slashIdx > 0 && /[A-Za-z]/.test(dataSegment[slashIdx - 1] ?? '');
+          const isNameLine = slashIdx >= 0 && precededByAlpha;
           const accounting: AsrAccounting = {
             recordType: 'BAR',
             sequenceNumber: fields.sequenceNumber ?? '',
@@ -289,7 +291,10 @@ export async function processFile(
             referenceData: line.slice(15, 37),
           };
           if (isNameLine) {
-            accounting.passengerName = dataSegment.trim();
+            const before = line.slice(Math.max(0, slashIdx - 40), slashIdx);
+            const match = before.match(/([A-Z][A-Z\s]+)$/);
+            const nameStart = match ? slashIdx - 40 + match.index! : Math.max(0, slashIdx - 20);
+            accounting.passengerName = line.slice(nameStart, slashIdx + 40).trim();
           } else {
             accounting.receiptData = dataSegment;
             accounting.commissionDate = line.slice(97, 102).trim() || undefined;
